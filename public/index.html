@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste API</title>
+</head>
+<body>
+
+  <h1>Cadastrar Livro</h1>
+
+  <form id="bookForm">
+    <input type="text" id="title" placeholder="Título" required />
+    <input type="text" id="author" placeholder="Autor" required />
+    <input type="number" id="year" placeholder="Ano" required />
+    <input type="text" id="genre" placeholder="Gênero" required />
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("bookForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        year: Number(document.getElementById("year").value),
+        genre: document.getElementById("genre").value
+      };
+
+      const response = await fetch("/api/books", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(book)
+      });
+
+      const data = await response.json();
+      console.log(data);
+      alert(JSON.stringify(data));
+    });
+  </script>
+
+</body>
+</html>
